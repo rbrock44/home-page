@@ -86,8 +86,10 @@ Screenshots:
 ## 🛠 Technologies
 
 - Framework: `Angular 22`
-- UI: `Angular Material`
-- Testing: `Vitest`
+- Language: `TypeScript 6`
+- UI: `Angular Material 22`
+- Testing: `Vitest 5`
+- Runtime: `Node 24`
 - Deployment: `GitHub Pages`
 
 ---
