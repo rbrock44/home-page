@@ -1,0 +1,75 @@
+<div class="recipes-page">
+  <div class="header-div">
+    <h1 data-header-title>Pending Recipes</h1>
+    <p class="subhead">Submitted through Add Recipe. Approved recipes go live on the next family-recipes run.</p>
+  </div>
+
+  @if (!review.hasAdminKey) {
+    <div class="empty" data-no-key>
+      <p>Add the recipe admin key in Settings to review submissions.</p>
+      <button type="button" class="btn" (click)="openSettings()">Open settings</button>
+    </div>
+  } @else if (loading()) {
+    <p class="empty" data-loading>Loading...</p>
+  } @else if (failed()) {
+    <div class="empty" data-failed>
+      <p>Couldn't load recipes. Check the admin key in Settings, or try again.</p>
+      <button type="button" class="btn" (click)="load()">Try again</button>
+    </div>
+  } @else {
+    @if (waiting.length === 0) {
+      <p class="empty" data-none-waiting>Nothing waiting for review.</p>
+    }
+
+    @for (item of waiting; track item.pending.id) {
+      <article class="recipe-card" data-recipe-card>
+        <header class="recipe-card__head">
+          <div>
+            <h2 data-recipe-name>{{ title(item) }}</h2>
+            @if (item.recipe) {
+              <p class="meta">{{ item.recipe.author || 'Unknown author' }} · {{ category(item) }}</p>
+            }
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--primary" data-approve
+                    [disabled]="busyId() === item.pending.id" (click)="approve(item)">Approve</button>
+            <button type="button" class="btn btn--danger" data-reject
+                    [disabled]="busyId() === item.pending.id" (click)="reject(item)">Reject</button>
+          </div>
+        </header>
+
+        @if (item.recipe; as recipe) {
+          @if (recipe.ingredients?.length) {
+            <h3>Ingredients</h3>
+            <ul class="ingredients">
+              @for (ingredient of recipe.ingredients; track $index) {
+                <li>{{ ingredient.amount }} {{ ingredient.unit }} {{ ingredient.name }}</li>
+              }
+            </ul>
+          }
+          @if (recipe.instructions) {
+            <h3>Instructions</h3>
+            <p class="instructions">{{ recipe.instructions }}</p>
+          }
+          @if (recipe.yield?.amount) {
+            <p class="meta">Makes {{ recipe.yield?.amount }} {{ recipe.yield?.name }}</p>
+          }
+          @if (recipe.link) {
+            <p class="meta"><a [href]="recipe.link" target="_blank" rel="noopener">Source</a></p>
+          }
+        } @else {
+          <p class="meta" data-unreadable>This submission isn't readable JSON. Reject it and ask for it again.</p>
+        }
+      </article>
+    }
+
+    @if (approved.length) {
+      <h2 class="section-title">Approved, waiting to publish</h2>
+      <ul class="approved" data-approved-list>
+        @for (item of approved; track item.pending.id) {
+          <li>{{ title(item) }}</li>
+        }
+      </ul>
+    }
+  }
+</div>

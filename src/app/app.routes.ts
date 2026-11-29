@@ -6,6 +6,7 @@ import { SettingsDialogService } from './services/settings-dialog.service';
 import { LinkComponent } from './pages/links/links.component';
 import { ConcertComponent } from './pages/concerts/concerts.component';
 import { MatchComponent } from './pages/match/match.component';
+import { RecipesComponent } from './pages/recipes/recipes.component';
 
 // Old `/?page=<Name>` links, from before each page had its own route. Keys are lowercase.
 const LEGACY_PAGES: Record<string, string> = {
@@ -48,5 +49,6 @@ export const routes: Routes = [
   { path: 'links', component: LinkComponent, title: `Links – ${SITE_TITLE}`, data: { noindex: true } },
   { path: 'concerts', component: ConcertComponent, title: `Concerts – ${SITE_TITLE}` },
   { path: 'matches', component: MatchComponent, title: `Matches – ${SITE_TITLE}` },
+  { path: 'recipes', component: RecipesComponent, title: `Pending Recipes – ${SITE_TITLE}`, data: { noindex: true } },
   { path: '**', redirectTo: '' },
 ];

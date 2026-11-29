@@ -40,6 +40,7 @@ Pages
         - `Matches` - goes to matches page, this holds a table of matches (Basketball, Football, Hockey, etc) attended
         - `Directory` - link to [Ryan's Website Directory](https://directory.ryan-brock.com/)
         - `Homarr` - link to local Homarr dashboard (only reachable while on the home network)
+        - Recipe icon - shows how many recipes wait for review, and opens `Pending Recipes`. Only appears when the recipe admin key is set and something is waiting
         - Gear icon - opens the settings popup
     - Media Search
         - use this to see if the movie (or tv show) is in my collection
@@ -58,18 +59,21 @@ Pages
   - Show Football Games - YES/NO option to display football widget
   - Show MMA Fights - YES/NO option to display mma widget
   - Show Auction - YES/NO option to display auction widget
-  - Which Basketball Games - Today/Upcoming option to swap from displaying only today's games or the soonest found games (could be today)
-  - Which Football Games - Today/Upcoming option to swap from displaying only today's games or the soonest found games (could be today)
-  - Which MMA Fights - Today/Upcoming option to swap from displaying only today's fights or the soonest found fights (could be today)
+  - Show Links - YES/NO option to show the Links page in the navigation
+  - Recipe Admin Key - the home-page-api admin key; turns on the recipe icon and `Pending Recipes`. Saved in this browser only, never in the build
   - Color - the accent color of the website (buttons)
-  - Apply Button - apply changes to settings made
-  - Reset Everything Button - reset all settings to default
+  - Changes save instantly; there is no apply button
+  - Reset Everything Button - reset all settings to default, including the admin key
 - `Links` 
     - holds links/bookmarks I need so I don't have to save bookmarks to new browsers/computers
 - `Concerts`
     - holds a table of concerts attended for quick access and filtering
 - `Matches`
     - holds a table of matches (Basketball, Football, Hockey, etc) attended for quick access and filtering
+- `Pending Recipes` (`/recipes`)
+    - recipes submitted through [Add Recipe](https://add-recipe.ryan-brock.com/), waiting for review
+    - `Approve` - marks the recipe ready; family-recipes publishes it on its next run
+    - `Reject` - deletes the submission after a confirmation
 
 Screenshots:
 ![settings](/screenshots/settings.png)

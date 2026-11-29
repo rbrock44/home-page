@@ -5,6 +5,7 @@ import {debounceTime, filter} from 'rxjs/operators';
 import {AlertService} from 'src/app/services/alert.service';
 import {ConfirmationPopupComponent} from 'src/app/components/confirmation-popup/confirmation-popup.component';
 import {SettingsService} from 'src/app/services/settings.service';
+import {RecipeReviewService} from 'src/app/services/recipe-review.service';
 import {
   ACTION_CANCELLED_MESSAGE,
   COLOR_OPTIONS,
@@ -42,6 +43,9 @@ export class SettingsPopupComponent implements OnInit, OnDestroy {
   showAuctionsControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   showLinksControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   colorControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
+  recipeAdminKeyControl: UntypedFormControl = new UntypedFormControl('');
+
+  private recipeReview = inject(RecipeReviewService);
 
   private subscriptions: Subscription[] = [];
 
@@ -77,6 +81,9 @@ export class SettingsPopupComponent implements OnInit, OnDestroy {
         debounceTime(400),
         filter(() => this.refreshRateControl.valid),
       ).subscribe(value => this.settingsService.updateSetting({refreshRate: +value})),
+      this.recipeAdminKeyControl.valueChanges.pipe(
+        debounceTime(400),
+      ).subscribe(value => this.recipeReview.setAdminKey(value ?? '')),
     );
   }
 
@@ -122,6 +129,7 @@ export class SettingsPopupComponent implements OnInit, OnDestroy {
     this.refreshRateControl.setValue(this.settingsService.refreshRate);
 
     this.colorControl.setValue(this.settingsService.color);
+    this.recipeAdminKeyControl.setValue(this.recipeReview.adminKey, {emitEvent: false});
   }
 
   setColor(): void {

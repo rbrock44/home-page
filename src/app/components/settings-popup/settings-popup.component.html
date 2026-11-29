@@ -94,6 +94,28 @@
       ></app-show-checkbox>
     </div>
 
+    <!-- RECIPES -->
+    <div class="settings-section">
+      <h2 class="section-eyebrow">Recipes</h2>
+
+      <div class="setting-row setting-row--last">
+        <label class="setting-row__label" for="settings-recipe-admin-key">
+          Admin key
+          <span class="setting-row__hint">Shows a badge when recipes wait for review. Saved in this browser only.</span>
+        </label>
+        <div class="setting-row__control">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput data-recipe-admin-key
+              id="settings-recipe-admin-key"
+              type="password"
+              autocomplete="off"
+              [formControl]="recipeAdminKeyControl"
+              >
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
     <!-- APPEARANCE -->
     <div class="settings-section">
       <h2 class="section-eyebrow">Appearance</h2>

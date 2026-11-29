@@ -3,6 +3,7 @@ import { SettingsService } from '../../services/settings.service';
 import { WindowService } from '../../services/window.service';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { SettingsDialogService } from '../../services/settings-dialog.service';
+import { RecipeReviewService } from '../../services/recipe-review.service';
 
 @Component({
     selector: 'app-header',
@@ -45,6 +46,16 @@ import { SettingsDialogService } from '../../services/settings-dialog.service';
         </nav>
 
         <div class="header-actions">
+          @if (recipes.pendingCount() > 0) {
+            <a routerLink="/recipes" class="icon-link recipe-link"
+               [attr.aria-label]="recipes.pendingCount() + ' recipes waiting for review'"
+               [title]="recipes.pendingCount() + ' recipes waiting for review'" data-recipes-nav>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/>
+              </svg>
+              <span class="recipe-badge" data-recipes-count>{{ recipes.pendingCount() }}</span>
+            </a>
+          }
           <button type="button" class="icon-link" aria-label="Settings" title="Settings"
                   (click)="openSettings()" data-settings-nav>
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
@@ -72,7 +83,8 @@ export class HeaderComponent {
   constructor(
     private windowService: WindowService,
     private settingsDialog: SettingsDialogService,
-    public service: SettingsService
+    public service: SettingsService,
+    public recipes: RecipeReviewService
   ) {
   }
 
