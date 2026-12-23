@@ -75,4 +75,10 @@ export const GDQ_EVENTS: SingleEvent[] = [
     endDate: '20260919',
     url: 'https://gamesdonequick.com',
   }),
+  new SingleEvent({
+    name: 'AGDQ 2027',
+    startDate: '20270103',
+    endDate: '20270108',
+    url: 'https://gamesdonequick.com',
+  }),
 ];
