@@ -153,6 +153,33 @@ describe('HomeComponent', () => {
     expect(windowService.openBlank).toHaveBeenCalledWith('https://gamesdonequick.com');
   });
 
+  describe('gdq event dates', () => {
+    const event = { name: 'test', startDate: '20270103', endDate: '20270108', url: '' };
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      component.gdqEvents = [event];
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('shows and highlights the event through its last day', () => {
+      vi.setSystemTime(new Date(2027, 0, 8, 20));
+
+      expect(component.upcomingOrOngoingEvents()).toEqual([event]);
+      expect(component.gdqHighlight(event)).toBe(true);
+    });
+
+    it('drops the event the day after it ends', () => {
+      vi.setSystemTime(new Date(2027, 0, 9));
+
+      expect(component.upcomingOrOngoingEvents()).toEqual([]);
+      expect(component.gdqHighlight(event)).toBe(false);
+    });
+  });
+
   it('should have widgets for basketball and football', () => {
     expectElementPresentAtIndex(fixture, 'app-sport-widget', 0);
     expectElementPresentAtIndex(fixture, 'app-sport-widget', 1);

@@ -109,7 +109,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   gdqHighlight(event: SingleEvent): boolean {
     const currentDate = new Date();
     const startDate = this.parseDate(event.startDate);
-    const endDate = this.parseDate(event.endDate);
+    const endDate = this.endOfDay(event.endDate);
 
     // Check if the current date is within the range of startDate and endDate
     return currentDate >= startDate && currentDate <= endDate;
@@ -119,9 +119,15 @@ export class HomeComponent implements OnInit, OnDestroy {
     const currentDate = new Date();
 
     return this.gdqEvents.filter(event => {
-      const endDate = this.parseDate(event.endDate);
+      const endDate = this.endOfDay(event.endDate);
       return currentDate <= endDate; // Show events that are ongoing or in the future
     });
+  }
+
+  private endOfDay(dateStr: string): Date {
+    const date = this.parseDate(dateStr);
+    date.setHours(23, 59, 59, 999);
+    return date;
   }
 
   parseDate(dateStr: string): Date {
