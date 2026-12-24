@@ -1,0 +1,51 @@
+// pushes itself to the right edge of the flex title row it sits in
+:host {
+  display: flex;
+  margin-left: auto;
+}
+
+.refresh-button {
+  display: flex;
+  // the padding widens the click target, the margin keeps it from growing the title row
+  margin: -5px;
+  padding: 5px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--panel-text-muted);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--panel-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--buttonColor);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.refreshing mat-icon {
+  animation: refresh-spin 0.8s linear infinite;
+}
+
+@keyframes refresh-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refreshing mat-icon {
+    animation: none;
+    opacity: 0.5;
+  }
+}

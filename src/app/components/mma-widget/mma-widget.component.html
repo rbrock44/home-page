@@ -1,6 +1,9 @@
 @if (this.settingsService.showMma && fightCard()?.main?.length > 0) {
   <div class="sport-panel">
-    <div class="sport-title">MMA</div>
+    <div class="sport-title">
+      MMA
+      <app-refresh-button label="MMA" [refreshing]="refreshing()" (refresh)="onRefresh()"></app-refresh-button>
+    </div>
     <div class="sport-game-ctn">
       <div class="date-nav">
         <button type="button" class="day-arrow prev-card" aria-label="Previous fight card"

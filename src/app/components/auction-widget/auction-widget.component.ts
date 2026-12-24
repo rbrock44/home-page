@@ -1,15 +1,19 @@
-import { Component, HostBinding, input } from '@angular/core';
+import { Component, HostBinding, input, output } from '@angular/core';
 import { Auction } from 'src/app/models/auction.model';
 import { SettingsService } from "../../services/settings.service";
 import { WindowService } from '../../services/window.service';
+import { RefreshButtonComponent } from '../refresh-button/refresh-button.component';
 
 @Component({
     selector: 'app-auction-widget',
     templateUrl: './auction-widget.component.html',
-    styleUrls: ['./auction-widget.component.scss']
+    styleUrls: ['./auction-widget.component.scss'],
+    imports: [RefreshButtonComponent]
 })
 export class AuctionWidgetComponent {
   readonly auctions = input<Auction[]>([]);
+  readonly refreshing = input(false);
+  readonly refresh = output<void>();
 
   @HostBinding('style.display')
   get hostDisplay(): string {

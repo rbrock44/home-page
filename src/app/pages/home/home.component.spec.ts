@@ -19,6 +19,12 @@ import {AuctionWidgetComponent} from "../../components/auction-widget/auction-wi
 import {FightCardComponent} from "../../components/fight-card/fight-card.component";
 import {MediaSearchWidgetComponent} from "../../components/media-search-widget/media-search-widget.component";
 import {ReactiveFormsModule} from "@angular/forms";
+import {Subject} from "rxjs";
+import {Auction} from "../../models/auction.model";
+import {GamesPerDate} from "../../models/games-per-date.model";
+import {FightCard} from "../../models/fight-card.model";
+import {Game} from "../../models/game.model";
+import {Fight} from "../../models/fight.model";
 import { provideHttpClient, withXhr } from '@angular/common/http';
 
 describe('HomeComponent', () => {
@@ -177,6 +183,44 @@ describe('HomeComponent', () => {
 
       expect(component.upcomingOrOngoingEvents()).toEqual([]);
       expect(component.gdqHighlight(event)).toBe(false);
+    });
+  });
+
+  describe('widget refresh buttons', () => {
+    const games = new GamesPerDate({games: [new Game({opponent: 'away', home: 'home', time: '6:00'})]});
+    const buttons = () => [...fixture.nativeElement.querySelectorAll('app-refresh-button button')] as HTMLButtonElement[];
+
+    beforeEach(() => {
+      component.basketball.set(games);
+      component.football.set(games);
+      component.mma.set(new FightCard({main: [new Fight({title: 'fight'})]}));
+      component.auctions.set([{name: 'old auction'} as Auction]);
+      fixture.detectChanges();
+    });
+
+    (['getBasketballUpcoming', 'getFootballUpcoming', 'getMmaUpcoming', 'getAuctionsUpcoming'] as const).forEach((method, index, methods) => {
+      it(`only calls ${method} from button ${index}`, () => {
+        const spies = methods.map(name => vi.spyOn(component.homeApiService, name).mockReturnValue(new Subject<any>()));
+
+        buttons()[index].click();
+        fixture.detectChanges();
+
+        expect(spies.map(spy => spy.mock.calls.length)).toEqual(methods.map(name => name === method ? 1 : 0));
+        expect(buttons().map(button => button.disabled)).toEqual(methods.map(name => name === method));
+      });
+    });
+
+    it('shows the new data and re-enables the button when done', () => {
+      const response = new Subject<Auction[]>();
+      vi.spyOn(component.homeApiService, 'getAuctionsUpcoming').mockReturnValue(response);
+      buttons()[3].click();
+
+      response.next([{name: 'new auction'} as Auction]);
+      response.complete();
+      fixture.detectChanges();
+
+      expectElementToContainContent(fixture, 'app-auction-widget', 'new auction');
+      expect(buttons()[3].disabled).toBe(false);
     });
   });
 

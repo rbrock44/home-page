@@ -1,19 +1,23 @@
-import {Component, HostBinding, computed, input, signal} from '@angular/core';
+import {Component, HostBinding, computed, input, output, signal} from '@angular/core';
 import {SettingsService} from "../../services/settings.service";
 import {GamesPerDate} from "../../models/games-per-date.model";
 import {Game} from '../../models/game.model';
 import {WindowService} from "../../services/window.service";
 import {HomeApiService} from "../../services/home-api.service";
 import {liveTime} from "../../constants/constants";
+import {RefreshButtonComponent} from "../refresh-button/refresh-button.component";
 
 @Component({
     selector: 'app-sport-widget',
     templateUrl: './sport-widget.component.html',
-    styleUrls: ['./sport-widget.component.scss']
+    styleUrls: ['./sport-widget.component.scss'],
+    imports: [RefreshButtonComponent]
 })
 export class SportWidgetComponent {
   readonly gamesPerDate = input(new GamesPerDate({games: []}));
   readonly isBasketball = input<boolean>(true);
+  readonly refreshing = input(false);
+  readonly refresh = output<void>();
 
   // a day paged to with the arrows; null means follow the live-refreshed input
   private readonly browsed = signal<GamesPerDate | null>(null);
@@ -67,6 +71,12 @@ export class SportWidgetComponent {
 
   backToCurrent(): void {
     this.browsed.set(null);
+  }
+
+  onRefresh(): void {
+    // fresh data lands in the live view, so go back to it
+    this.backToCurrent();
+    this.refresh.emit();
   }
 
   imgClick(game: Game, isHome: boolean = true, event?: Event): void {

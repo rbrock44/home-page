@@ -38,13 +38,13 @@
   </div>
 
   <div data-content-div>
-    <app-sport-widget [gamesPerDate]="this.basketball()"></app-sport-widget>
-    <app-sport-widget [gamesPerDate]="this.football()" [isBasketball]="false"></app-sport-widget>
-    <app-mma-widget [fightCard]="this.mma()"></app-mma-widget>
+    <app-sport-widget [gamesPerDate]="this.basketball()" [refreshing]="this.refreshing().has('basketball')" (refresh)="this.refreshWidget('basketball')"></app-sport-widget>
+    <app-sport-widget [gamesPerDate]="this.football()" [isBasketball]="false" [refreshing]="this.refreshing().has('football')" (refresh)="this.refreshWidget('football')"></app-sport-widget>
+    <app-mma-widget [fightCard]="this.mma()" [refreshing]="this.refreshing().has('mma')" (refresh)="this.refreshWidget('mma')"></app-mma-widget>
   </div>
 
   <div data-content-div>
-    <app-auction-widget [auctions]="this.auctions()"></app-auction-widget>
+    <app-auction-widget [auctions]="this.auctions()" [refreshing]="this.refreshing().has('auctions')" (refresh)="this.refreshWidget('auctions')"></app-auction-widget>
   </div>
 
   <div class="refresh-count-wrapper">

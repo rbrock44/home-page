@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription, finalize, tap } from 'rxjs';
 import { SingleEvent } from 'src/app/models/single-event.model';
 import { FightCard } from "../../models/fight-card.model";
 import { GamesPerDate } from "../../models/games-per-date.model";
@@ -14,6 +14,8 @@ import { NgStyle } from '@angular/common';
 import { SportWidgetComponent } from '../../components/sport-widget/sport-widget.component';
 import { MmaWidgetComponent } from '../../components/mma-widget/mma-widget.component';
 import { AuctionWidgetComponent } from '../../components/auction-widget/auction-widget.component';
+
+type Widget = 'basketball' | 'football' | 'mma' | 'auctions';
 
 @Component({
     selector: 'app-home-page',
@@ -30,7 +32,15 @@ export class HomeComponent implements OnInit, OnDestroy {
   gdqEvents: SingleEvent[] = GDQ_EVENTS;
   readonly gdqHomeUrl = GDQ_HOME_URL;
   refreshCount = signal(0);
+  // widgets whose own refresh button has a request in flight
+  readonly refreshing = signal<ReadonlySet<Widget>>(new Set());
   title: string = '';
+  private readonly loaders: Record<Widget, () => Observable<unknown>> = {
+    basketball: () => this.homeApiService.getBasketballUpcoming().pipe(tap(games => this.basketball.set(games))),
+    football: () => this.homeApiService.getFootballUpcoming().pipe(tap(games => this.football.set(games))),
+    mma: () => this.homeApiService.getMmaUpcoming().pipe(tap(fightCard => this.mma.set(fightCard))),
+    auctions: () => this.homeApiService.getAuctionsUpcoming().pipe(tap(auctions => this.auctions.set(auctions))),
+  };
   private refreshTimer: number | undefined;
   private settingsResetSubscription: Subscription | undefined;
   private stopWatchingVisibility: () => void = () => undefined;
@@ -88,13 +98,16 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   getSubscriptionsStarted(): void {
-    this.homeApiService.getBasketballUpcoming().subscribe(games => this.basketball.set(games));
-    this.homeApiService.getFootballUpcoming().subscribe(games => this.football.set(games));
-    this.homeApiService.getMmaUpcoming().subscribe(fightCard => this.mma.set(fightCard));
-
-    this.homeApiService.getAuctionsUpcoming().subscribe(auctions => this.auctions.set(auctions));
+    Object.values(this.loaders).forEach(load => load().subscribe());
 
     this.homeApiService.getSpotPrices().subscribe(prices => this.spotPrices.set(prices));
+  }
+
+  refreshWidget(widget: Widget): void {
+    this.refreshing.update(widgets => new Set(widgets).add(widget));
+    this.loaders[widget]().pipe(
+      finalize(() => this.refreshing.update(widgets => new Set([...widgets].filter(other => other !== widget))))
+    ).subscribe();
   }
 
   formatSpotPrice(pricePerToz: number): string {

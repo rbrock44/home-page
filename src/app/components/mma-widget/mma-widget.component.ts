@@ -1,17 +1,20 @@
-import { Component, HostBinding, computed, input, signal } from '@angular/core';
+import { Component, HostBinding, computed, input, output, signal } from '@angular/core';
 import { SettingsService } from "../../services/settings.service";
 import { HomeApiService } from "../../services/home-api.service";
 import { FightCard } from "../../models/fight-card.model";
 import { FightCardComponent } from '../fight-card/fight-card.component';
+import { RefreshButtonComponent } from '../refresh-button/refresh-button.component';
 
 @Component({
     selector: 'app-mma-widget',
     templateUrl: './mma-widget.component.html',
     styleUrls: ['./mma-widget.component.scss'],
-    imports: [FightCardComponent]
+    imports: [FightCardComponent, RefreshButtonComponent]
 })
 export class MmaWidgetComponent {
   readonly fightCard = input(new FightCard());
+  readonly refreshing = input(false);
+  readonly refresh = output<void>();
 
   // recent results + upcoming cards, oldest first; fetched on the first arrow click
   private readonly cards = signal<FightCard[] | null>(null);
@@ -65,6 +68,12 @@ export class MmaWidgetComponent {
 
   backToCurrent(): void {
     this.browsedIndex.set(null);
+  }
+
+  onRefresh(): void {
+    // fresh data lands in the live view, so go back to it
+    this.backToCurrent();
+    this.refresh.emit();
   }
 
   addDay(dateString: string): string {

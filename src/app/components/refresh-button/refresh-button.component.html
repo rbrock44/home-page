@@ -1,0 +1,4 @@
+<button type="button" class="refresh-button" [class.refreshing]="refreshing()" [disabled]="refreshing()"
+        [attr.aria-label]="'Refresh ' + label()" [title]="'Refresh ' + label()" (click)="refresh.emit()">
+  <mat-icon>refresh</mat-icon>
+</button>
