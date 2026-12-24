@@ -37,6 +37,7 @@ export class SettingsPopupComponent implements OnInit, OnDestroy {
   ]);
 
   titleControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
+  showTitleControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   showFootballControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   showBasketballControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   showMmaControl: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
@@ -63,6 +64,7 @@ export class SettingsPopupComponent implements OnInit, OnDestroy {
 
     // Booleans and dropdowns are always valid, so they save the instant they change.
     this.subscriptions.push(
+      this.showTitleControl.valueChanges.subscribe(value => this.settingsService.updateSetting({showTitle: value})),
       this.showBasketballControl.valueChanges.subscribe(value => this.settingsService.updateSetting({showBasketball: value})),
       this.showFootballControl.valueChanges.subscribe(value => this.settingsService.updateSetting({showFootball: value})),
       this.showMmaControl.valueChanges.subscribe(value => this.settingsService.updateSetting({showMma: value})),
@@ -119,6 +121,7 @@ export class SettingsPopupComponent implements OnInit, OnDestroy {
   }
 
   applySettingsValuesToFormControls(): void {
+    this.showTitleControl.setValue(this.settingsService.showTitle);
     this.showBasketballControl.setValue(this.settingsService.showBasketball);
     this.showFootballControl.setValue(this.settingsService.showFootball);
     this.showMmaControl.setValue(this.settingsService.showMma);

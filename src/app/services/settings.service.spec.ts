@@ -97,6 +97,17 @@ describe('SettingsService', () => {
     });
   });
 
+  it('should show the title until it is turned off, and again after a reset', () => {
+    expect(service.showTitle).toBe(true);
+
+    service.updateSetting({showTitle: false});
+    service.readLocalStorage();
+    expect(service.showTitle).toBe(false);
+
+    service.resetEverything();
+    expect(service.showTitle).toBe(true);
+  });
+
   it('should next subject when settings reset', () => {
     const received: boolean[] = [];
     service.settingsReset.subscribe(value => received.push(value));

@@ -1,7 +1,9 @@
 <div class="home-ctn">
-  <div class="header-div">
-    <h1 data-header-title>{{this.settingsService.title}}</h1>
-  </div>
+  @if (this.settingsService.showTitle) {
+    <div class="header-div">
+      <h1 data-header-title>{{this.settingsService.title}}</h1>
+    </div>
+  }
 
   <app-media-search-widget></app-media-search-widget>
 

@@ -55,6 +55,7 @@ Pages
 - `Settings` (popup, opened from the gear icon)
   - Title - Title displayed on home page
   - Refresh Rate - how often the website should update information on it
+  - Show Home Page Title - YES/NO option to display the large title on the home page
   - Show Basketball Games - YES/NO option to display basketball widget
   - Show Football Games - YES/NO option to display football widget
   - Show MMA Fights - YES/NO option to display mma widget

@@ -71,8 +71,8 @@ describe('SettingsPopupComponent', () => {
     expectElementPresentAtIndex(fixture, 'input', 1);
   });
 
-  it('should contain show checkboxes for basketball, football, mma, auctions and links', () => {
-    for (let i = 0; i < 5; i++) {
+  it('should contain show checkboxes for title, basketball, football, mma, auctions and links', () => {
+    for (let i = 0; i < 6; i++) {
       expectElementPresentAtIndex(fixture, 'app-show-checkbox', i);
     }
   });
@@ -96,6 +96,9 @@ describe('SettingsPopupComponent', () => {
   it('should save show toggles instantly', () => {
     fixture.detectChanges();
     const settingSpy = vi.spyOn(settingsService, 'updateSetting').mockImplementation(() => undefined);
+
+    component.showTitleControl.setValue(false);
+    expect(settingSpy).toHaveBeenCalledWith({showTitle: false});
 
     component.showBasketballControl.setValue(false);
     expect(settingSpy).toHaveBeenCalledWith({showBasketball: false});

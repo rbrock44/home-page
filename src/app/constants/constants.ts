@@ -60,6 +60,7 @@ export const COLOR_OPTIONS = [
 export const BUTTON_LIGHT_TEXT_COLORS = new Set(['--black-color-', '--purple-color-']);
 
 export const TITLE_DEFAULT = 'Home Page';
+export const SHOW_TITLE_DEFAULT = true;
 export const COLOR_DEFAULT = '--blue-color-';
 export const REFRESH_RATE_DEFAULT = 60;
 export const SHOW_SPORTS_DEFAULT = true;

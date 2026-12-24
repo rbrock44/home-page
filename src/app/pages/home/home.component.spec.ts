@@ -258,6 +258,18 @@ describe('HomeComponent', () => {
     });
   });
 
+  it('hides the title when turned off in settings', () => {
+    service.updateSetting({showTitle: false});
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector(HEADER)).toBeNull();
+
+    service.updateSetting({showTitle: true});
+    fixture.detectChanges();
+
+    expectElementPresent(fixture, HEADER);
+  });
+
   [
     0,
     100,

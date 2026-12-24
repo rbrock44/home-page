@@ -6,6 +6,7 @@ import {
   REFRESH_RATE_DEFAULT,
   SHOW_LINKS_DEFAULT,
   SHOW_SPORTS_DEFAULT,
+  SHOW_TITLE_DEFAULT,
   TITLE_DEFAULT,
   toBoolean,
 } from "../constants/constants";
@@ -14,6 +15,7 @@ import {WindowService} from "./window.service";
 
 interface Settings {
   title: string;
+  showTitle: boolean;
   showBasketball: boolean;
   showFootball: boolean;
   showMma: boolean;
@@ -34,6 +36,7 @@ export class SettingsService {
   private readonly settings = signal<Settings>(this.storedSettings());
 
   get title(): string { return this.settings().title; }
+  get showTitle(): boolean { return this.settings().showTitle; }
   get showBasketball(): boolean { return this.settings().showBasketball; }
   get showFootball(): boolean { return this.settings().showFootball; }
   get showMma(): boolean { return this.settings().showMma; }
@@ -102,6 +105,7 @@ export class SettingsService {
       showLinks: SHOW_LINKS_DEFAULT,
       refreshRate: REFRESH_RATE_DEFAULT,
       title: TITLE_DEFAULT,
+      showTitle: SHOW_TITLE_DEFAULT,
     });
     this.setColor(COLOR_DEFAULT);
 
@@ -123,6 +127,7 @@ export class SettingsService {
   private storedSettings(): Settings {
     return {
       title: this.windowService.getItem('home-page-title', TITLE_DEFAULT),
+      showTitle: toBoolean(this.windowService.getItem('home-page-show-title', SHOW_TITLE_DEFAULT)),
       refreshRate: +this.windowService.getItem('home-page-refresh-rate', REFRESH_RATE_DEFAULT),
       showBasketball: toBoolean(this.windowService.getItem('home-page-show-basketball', SHOW_SPORTS_DEFAULT)),
       showFootball: toBoolean(this.windowService.getItem('home-page-show-football', SHOW_SPORTS_DEFAULT)),
@@ -145,6 +150,7 @@ export class SettingsService {
       new Item('home-page-show-auctions', this.showAuctions.toString()),
       new Item('home-page-show-links', this.showLinks.toString()),
       new Item('home-page-title', this.title),
+      new Item('home-page-show-title', this.showTitle.toString()),
       new Item('home-page-refresh-rate', this.refreshRate.toString())
     ].forEach(item => {
       this.windowService.setItem(item);

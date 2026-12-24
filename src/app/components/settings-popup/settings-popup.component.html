@@ -72,6 +72,10 @@
     <div class="settings-section">
       <h2 class="section-eyebrow">What to show</h2>
 
+      <app-show-checkbox [control]="showTitleControl"
+        [htmlId]="'show-title'"
+        [name]="'Home page title'"
+      ></app-show-checkbox>
       <app-show-checkbox [control]="showBasketballControl"
         [htmlId]="'show-basketball'"
         [name]="'Basketball games'"
