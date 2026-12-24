@@ -90,7 +90,6 @@ export const END_OF_MONTH_LINKS: string[] = [
   'https://ownyourfuture.vanguard.com/home/login#/',
   'https://flatbranchservicing.com/',
   'https://www.truist.com/',
-  'https://www.netbenefits.com',
 ]
 
 export function isNullOrUndefined(str: string | null | undefined): boolean {
