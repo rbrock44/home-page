@@ -13,17 +13,26 @@ const hockey: string = 'Hockey';
 const football: string = 'Football';
 
 export const MATCHES: Match[] = [
+    // new Match('', '', '', '', '', '', '', []),
+
+    //2027
+    new Match('Memphis Grizzlies', 'Philadelphia 76ers', 'TBD', basketball, 'FedExForum', 'Memphis, Tennessee', '2027/02/03', [ryan, addie]),
 
     //2026
+    new Match('Charlotte Hornets', 'Philadelphia 76ers', 'CHA 107-96', basketball, 'Spectrum Center', 'Charlotte, North Carolina', '2026/12/21', [ryan, addie, 'Jordan']),
+    new Match('Charlotte Hornets', 'Atlanta Hawks', 'ATL 128-81', basketball, 'Spectrum Center', 'Charlotte, North Carolina', '2026/10/23', [ryan, addie, 'Mary Evans', 'Lou', 'Libra', 'Jordan']),
     new Match('Savannah Bananas', 'Loco Beach Coconuts', 'SB 4-3', 'Savannah Ball', 'Busch Stadium', STL, '2026/08/22', [ryan, addie, 'Hooper Family']),
 
-    // new Match('', '', '', '', '', '', '', []),
+    //2025
+    new Match('Iowa State Cyclones', 'Iowa Hawkeyes', 'ISU 66-62', basketball, 'Hilton Coliseum', 'Ames, Iowa', '2025/12/11', [ryan, 'Vytas', 'Thu', 'Josh', 'Kurt', 'Greg U', 'Fanie']),
+
     //2024
     new Match('STL Cardinals', 'Arizona Diamondbacks', 'AZ 14-1', baseball, 'Busch Stadium', STL, '2024/04/23', [ryan, addie]),
     new Match('Memphis Grizzlies', 'Denver Nuggets', 'DEN 126-111', basketball, 'FedExForum', 'Memphis, Tennessee', '2024/03/14', [ryan, addie, will]),
     new Match('Memphis Grizzlies', 'LA Clippers', 'LA 128-119', basketball, 'FedExForum', 'Memphis, Tennessee', '2024/01/12', [ryan, addie, will]),
 
     //2023
+    new Match('STL Cardinals', 'LA Angels', 'LAA 11-7', baseball, 'Busch Stadium', STL, '2023/05/04', [ryan, addie, 'Michael Shouse', 'Natalie Clark']),
     
     //2022
 
